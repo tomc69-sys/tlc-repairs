@@ -3,11 +3,54 @@
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".site-nav");
 
+  document.documentElement.classList.add("js");
+
+  function closeNav() {
+    if (!nav || !toggle) return;
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeNav();
+    });
+  }
+
+  if (header && header.classList.contains("header--overlay")) {
+    var onScroll = function () {
+      header.classList.toggle("is-solid", window.scrollY > 60);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  var rises = document.querySelectorAll(".rise");
+  function inView(el) {
+    var rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
+  }
+  if (rises.length && "IntersectionObserver" in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        watcher.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    rises.forEach(function (el) {
+      if (inView(el)) el.classList.add("show");
+      else watcher.observe(el);
+    });
+  } else {
+    rises.forEach(function (el) { el.classList.add("show"); });
   }
 
   function inbox() {
@@ -75,21 +118,58 @@
     });
   }
 
+  function sentOk(data) {
+    if (!data) return false;
+    return data.success === true || data.success === "true";
+  }
+
   var form = document.querySelector("#message");
   if (!form) return;
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var note = document.querySelector(".form-note");
-    if (note) {
+    var note = form.querySelector(".form-note");
+    var button = form.querySelector("button");
+    function show(text) {
+      if (!note) return;
       note.hidden = false;
-      note.textContent = "Call or text (406) 369-0838 and we'll get you back online. If this device can text, a message is ready with what you wrote.";
+      note.textContent = text;
     }
     if (trapFilled()) return;
     var data = new FormData(form);
     var name = String(data.get("name") || "").trim();
     var phone = String(data.get("phone") || "").trim();
     var message = String(data.get("message") || "").trim();
-    var body = "Hi TLC, I'm " + (name || "a neighbor") + ". " + message + (phone ? " Reach me at " + phone + "." : "");
-    window.location.href = "sms:+14063690838?&body=" + encodeURIComponent(body);
+    if (button) button.disabled = true;
+    show("Sending your note…");
+    fetch("https://formsubmit.co/ajax/" + inbox(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        message: message,
+        _subject: "TLC PC Repairs message",
+        _template: "table",
+        _captcha: "false",
+        _honey: String(data.get("company") || "")
+      })
+    }).then(function (res) {
+      return res.json().then(function (payload) {
+        return { ok: res.ok, data: payload };
+      }).catch(function () {
+        return { ok: false, data: null };
+      });
+    }).then(function (result) {
+      if (result.ok && sentOk(result.data)) {
+        form.reset();
+        show("Sent. TLC has your note. If you do not hear back, call or text (406) 369-0838.");
+        return;
+      }
+      show("That note did not send. Call or text (406) 369-0838.");
+    }).catch(function () {
+      show("That note did not send. Call or text (406) 369-0838.");
+    }).finally(function () {
+      if (button) button.disabled = false;
+    });
   });
 })();

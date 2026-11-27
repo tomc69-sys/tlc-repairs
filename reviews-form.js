@@ -69,7 +69,7 @@
       }),
     }).then(function (res) {
       return res.json().then(function (data) {
-        var ok = res.ok && data && data.success !== false && data.ok !== false;
+        var ok = res.ok && data && (data.success === true || data.success === "true");
         return { ok: ok, data: data, status: res.status };
       }).catch(function () {
         return { ok: res.ok, data: null, status: res.status };
