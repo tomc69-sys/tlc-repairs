@@ -371,9 +371,13 @@ button, input, textarea { font: inherit; }
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--line);
 }
+#phones { scroll-margin-top: 5.5rem; }
+.cards .card:nth-child(-n+3) { grid-column: span 2; }
+.cards .card:nth-child(n+4) { grid-column: span 3; }
+.cards .card:nth-child(3) { border-right: 0; }
 .card {
   padding: 1.55rem 1.15rem 1.25rem;
   border-right: 1px solid var(--line);
@@ -845,6 +849,9 @@ button, input, textarea { font: inherit; }
   .rate-grid { grid-template-columns: 1fr; }
   .rate { border-right: 0; border-bottom: 1px solid var(--line); }
   .card { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+  .cards .card:nth-child(-n+3),
+  .cards .card:nth-child(n+4),
+  .cards .card:nth-child(3) { grid-column: auto; border-right: 0; }
   .hero-aside { display: none; }
   .panel { padding: 2.4rem 1.4rem 2.6rem; }
   .perks { flex-wrap: wrap; }
