@@ -787,11 +787,20 @@ button, input, textarea { font: inherit; }
   border-top: 1px solid var(--line);
 }
 .dl-check { margin-top: 0.7rem; }
-.check-q { margin: 0 0 0.45rem; }
-.check-actions {
+.bot-check {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  width: fit-content;
+  color: var(--ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.bot-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: #24302b;
 }
 .dl-check .btn { margin: 0; }
 .dl-check .btn-light { border-color: var(--line); }

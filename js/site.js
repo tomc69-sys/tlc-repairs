@@ -67,11 +67,8 @@
     (function (dl) {
       var file = dl.getAttribute("data-file") || "";
       var note = dl.querySelector(".form-note");
-      var ask = dl.querySelector(".check-q");
-      var actions = dl.querySelector(".check-actions");
       var go = dl.querySelector(".dl-go");
-      var yes = dl.querySelector("[data-real=yes]");
-      var no = dl.querySelector("[data-real=no]");
+      var box = dl.querySelector("[data-bot]");
       function trapHere() {
         var trap = dl.querySelector(".hp input");
         return !!(trap && String(trap.value || "").trim());
@@ -81,10 +78,22 @@
         note.hidden = false;
         note.textContent = text;
       }
-      if (yes) {
-        yes.addEventListener("click", function () {
+      function hideDownload() {
+        if (!go) return;
+        go.hidden = true;
+        go.removeAttribute("href");
+      }
+      if (box) {
+        box.addEventListener("change", function () {
+          if (!box.checked) {
+            hideDownload();
+            if (note) note.hidden = true;
+            return;
+          }
           if (trapHere() || !file || !go) {
-            showNote("That didn't look like a person.");
+            box.checked = false;
+            hideDownload();
+            showNote("That didn't look right.");
             return;
           }
           go.href = "files/" + file.split("/").map(function (part) {
@@ -92,18 +101,7 @@
           }).join("/");
           go.setAttribute("download", file.split("/").pop());
           go.hidden = false;
-          if (ask) ask.hidden = true;
-          if (actions) actions.hidden = true;
           if (note) note.hidden = true;
-        });
-      }
-      if (no) {
-        no.addEventListener("click", function () {
-          if (go) {
-            go.hidden = true;
-            go.removeAttribute("href");
-          }
-          showNote("The download stays hidden.");
         });
       }
     })(downloads[i]);
