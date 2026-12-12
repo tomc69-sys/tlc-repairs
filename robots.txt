@@ -3,7 +3,5 @@ Allow: /
 Disallow: /work/
 Disallow: /projects/files/
 Disallow: /barton/
-Disallow: /customer/RPS/
-Disallow: /customer/TJandCrew/
 
 Sitemap: https://tlcpcrepairs.com/sitemap.xml
