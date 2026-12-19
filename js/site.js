@@ -5,6 +5,30 @@
 
   document.documentElement.classList.add("js");
 
+  var THEME_KEY = "tlc-theme";
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+  var themeBtn = document.createElement("button");
+  themeBtn.type = "button";
+  themeBtn.className = "theme-toggle";
+  themeBtn.innerHTML =
+    '<svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>' +
+    '<svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.7A8.6 8.6 0 1 1 9.3 3.8a7 7 0 0 0 10.9 10.9Z"/></svg>';
+  function syncThemeLabel() {
+    themeBtn.setAttribute("aria-label", currentTheme() === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* private mode */ }
+    syncThemeLabel();
+  });
+  var headCta = document.querySelector(".head-cta");
+  if (headCta) headCta.insertBefore(themeBtn, headCta.firstChild);
+  else if (header) header.appendChild(themeBtn);
+  syncThemeLabel();
+
   function closeNav() {
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");

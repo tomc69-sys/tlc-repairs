@@ -978,3 +978,70 @@ p { text-wrap: pretty; }
 @media (max-width: 720px) {
   .review-form-row { grid-template-columns: 1fr; }
 }
+
+/* ---- Dark theme (default) ---- */
+html[data-theme="dark"] {
+  --cream: #161b20;
+  --paper: #10151a;
+  --ink: #e8e6e1;
+--muted: #a5acb4;
+  --forest: #222c26;
+  --footer: #0a1212;
+  --line: rgba(232, 230, 225, 0.13);
+}
+html[data-theme="dark"] .skip { background: #1a2128; }
+html[data-theme="dark"] .btn-light { background: #222a32; color: var(--ink); border-color: rgba(232, 230, 225, 0.22); }
+html[data-theme="dark"] .btn-light:hover { background: #2a333c; }
+html[data-theme="dark"] .kicker { color: #a89f8d; }
+html[data-theme="dark"] .services .kicker::after { background: #39404a; }
+html[data-theme="dark"] .site-frame { background: #161c22; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+html[data-theme="dark"] .site-frame-bar { background: #1d242b; }
+html[data-theme="dark"] .site-frame-bar span { background: #39404a; }
+html[data-theme="dark"] .contact-card { background: #161c22; }
+html[data-theme="dark"] .bot-check input { accent-color: #7fae90; }
+html[data-theme="dark"] .services :focus-visible,
+html[data-theme="dark"] .rates :focus-visible,
+html[data-theme="dark"] .prose :focus-visible,
+html[data-theme="dark"] .contact-card :focus-visible,
+html[data-theme="dark"] .review-form :focus-visible { outline-color: #cfe3d6; }
+html[data-theme="dark"] .contact-card input:focus-visible,
+html[data-theme="dark"] .contact-card textarea:focus-visible,
+html[data-theme="dark"] .review-field input:focus-visible,
+html[data-theme="dark"] .review-field textarea:focus-visible { border-color: #cfe3d6; }
+html[data-theme="dark"] .card:hover { background: rgba(255, 255, 255, 0.045); }
+html[data-theme="dark"] .review-card { background: #161c22; }
+html[data-theme="dark"] .review-form { background: #161c22; }
+html[data-theme="dark"] .review-stars { color: #d2a54c; }
+html[data-theme="dark"] .star-picker label { color: rgba(232, 230, 225, 0.25); }
+html[data-theme="dark"] .star-picker label:hover,
+html[data-theme="dark"] .star-picker label:hover ~ label,
+html[data-theme="dark"] .star-picker input:checked ~ label { color: #d2a54c; }
+html[data-theme="dark"] .review-form-status.is-success { background: rgba(127, 174, 144, 0.16); color: #c4e2cd; }
+html[data-theme="dark"] .review-form-status.is-error { background: rgba(214, 120, 110, 0.16); color: #eeb9b1; }
+
+/* ---- Theme toggle button (header) ---- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border-radius: 10px;
+  background: #14181c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle:hover { background: #1e242b; }
+.theme-toggle .ico-sun { display: none; }
+.theme-toggle .ico-moon { display: block; }
+html[data-theme="dark"] .theme-toggle .ico-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  body { transition: background-color 0.25s ease, color 0.25s ease; }
+  .theme-toggle { transition: background 0.18s ease; }
+}
