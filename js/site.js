@@ -29,6 +29,29 @@
   else if (header) header.appendChild(themeBtn);
   syncThemeLabel();
 
+  function sparkleBurst(el) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var rect = el.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    for (var i = 0; i < 12; i++) {
+      var spark = document.createElement("span");
+      spark.className = "sparkle";
+      var ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.6;
+      var dist = 24 + Math.random() * 26;
+      spark.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      spark.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+      spark.style.left = cx + "px";
+      spark.style.top = cy + "px";
+      spark.addEventListener("animationend", function (event) { event.target.remove(); });
+      document.body.appendChild(spark);
+    }
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target && event.target.closest ? event.target.closest(".theme-toggle, .dl-go") : null;
+    if (target) sparkleBurst(target);
+  });
+
   function closeNav() {
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");

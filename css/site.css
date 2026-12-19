@@ -1011,7 +1011,7 @@ html[data-theme="dark"] .review-field textarea:focus-visible { border-color: #cf
 html[data-theme="dark"] .card:hover { background: rgba(255, 255, 255, 0.045); }
 html[data-theme="dark"] .review-card { background: #161c22; }
 html[data-theme="dark"] .review-form { background: #161c22; }
-html[data-theme="dark"] .review-stars { color: #d2a54c; }
+html[data-theme="dark"] .review-stars { background-image: linear-gradient(100deg, #b98f3e 20%, #f0d08a 50%, #b98f3e 80%); }
 html[data-theme="dark"] .star-picker label { color: rgba(232, 230, 225, 0.25); }
 html[data-theme="dark"] .star-picker label:hover,
 html[data-theme="dark"] .star-picker label:hover ~ label,
@@ -1044,4 +1044,65 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   body { transition: background-color 0.25s ease, color 0.25s ease; }
   .theme-toggle { transition: background 0.18s ease; }
+}
+
+/* ---- Bling: gold accents & sparkles ---- */
+::selection { background: rgba(212, 165, 76, 0.35); }
+.review-stars {
+  background: linear-gradient(100deg, #8a6a32 20%, #e8c56a 50%, #8a6a32 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sparkle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f6e7c1 0%, #d2a54c 55%, rgba(210, 165, 76, 0) 72%);
+  pointer-events: none;
+  z-index: 60;
+  animation: sparkle-fly 0.7s ease-out forwards;
+}
+@keyframes sparkle-fly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(0.15); opacity: 0; }
+}
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 16px 2px rgba(212, 165, 76, 0.3); }
+}
+@keyframes script-glow {
+  0%, 100% { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25); }
+  50% { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25), 0 0 14px rgba(212, 165, 76, 0.35); }
+}
+@keyframes star-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a { position: relative; }
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 165, 76, 0), #d2a54c, rgba(212, 165, 76, 0));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+  .site-nav a:hover::after,
+  .site-nav a:focus-visible::after { transform: scaleX(1); }
+  .phone { animation: cta-glow 4.5s ease-in-out infinite; }
+  .script { animation: script-glow 6s ease-in-out infinite; }
+  .review-stars { animation: star-shimmer 3.5s linear infinite; }
+  .brand .mark { transition: filter 0.25s ease; }
+  .brand:hover .mark,
+  .brand:focus-visible .mark { filter: drop-shadow(0 0 7px rgba(212, 165, 76, 0.55)); }
+  .theme-toggle:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 12px 1px rgba(212, 165, 76, 0.3); }
 }
