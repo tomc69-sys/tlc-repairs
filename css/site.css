@@ -816,6 +816,31 @@ button, input, textarea { font: inherit; }
 .downloads p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
 .downloads p span { white-space: nowrap; }
 .downloads .btn { flex: none; min-height: 36px; padding: 0.4rem 0.85rem; }
+.downloads .dl-ver {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.downloads li.dl-shot { display: grid; grid-template-columns: 84px 1fr; gap: 0.9rem; align-items: start; }
+.downloads li.dl-shot .dl-thumb {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b0f12;
+}
+.downloads li.dl-shot .dl-body { grid-column: 2; }
+.downloads li.dl-shot .dl-check { grid-column: 2; }
+@media (max-width: 640px) {
+  .downloads li.dl-shot { grid-template-columns: 64px 1fr; gap: 0.7rem; }
+  .downloads li.dl-shot .dl-thumb { width: 64px; height: 64px; }
+}
 
 @media (max-width: 980px) {
   .site-header {
