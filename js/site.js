@@ -1,3 +1,27 @@
+/* Phone number kept out of served HTML: digits live here in split parts.
+   Call/Text links get their hrefs only when this script runs. */
+(function () {
+  var PHONE_A = '406', PHONE_B = '369', PHONE_C = '0838';
+  var PHONE_DIGITS = PHONE_A + PHONE_B + PHONE_C;
+  try {
+    document.querySelectorAll('[data-call]').forEach(function (el) {
+      el.href = 'tel:+1' + PHONE_DIGITS;
+    });
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      el.href = 'sms:+1' + PHONE_DIGITS;
+    });
+    var reveal = document.querySelector('.reveal-number');
+    if (reveal) {
+      reveal.addEventListener('click', function () {
+        var link = document.createElement('a');
+        link.className = 'btn btn-dark reveal-number revealed';
+        link.href = 'tel:+1' + PHONE_DIGITS;
+        link.textContent = '(' + PHONE_A + ') ' + PHONE_B + '-' + PHONE_C;
+        reveal.replaceWith(link);
+      });
+    }
+  } catch (e) {}
+})();
 (function () {
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
@@ -207,12 +231,12 @@
     }).then(function (result) {
       if (result.ok && sentOk(result.data)) {
         form.reset();
-        show("Sent. TLC has your note. If you do not hear back, call or text (406) 369-0838.");
+        show("Sent. TLC has your note. If you do not hear back, call or text Tom.");
         return;
       }
-      show("That note did not send. Call or text (406) 369-0838.");
+      show("That note did not send. Call or text Tom.");
     }).catch(function () {
-      show("That note did not send. Call or text (406) 369-0838.");
+      show("That note did not send. Call or text Tom.");
     }).finally(function () {
       if (button) button.disabled = false;
     });

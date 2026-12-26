@@ -1131,3 +1131,6 @@ html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
   .brand:focus-visible .mark { filter: drop-shadow(0 0 7px rgba(212, 165, 76, 0.55)); }
   .theme-toggle:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 12px 1px rgba(212, 165, 76, 0.3); }
 }
+
+/* ---------- Reveal number (contacts area; digits assembled by JS, never in served HTML) ---------- */
+.reveal-number { width: auto; }
