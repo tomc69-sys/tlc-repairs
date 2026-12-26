@@ -3,5 +3,8 @@
 /faq.html /faq/ 301
 /laptop-repair.html /laptops/ 301
 
+# Oversize download (39.9 MiB exceeds the 25 MiB Pages file limit) -> github.io copy of the repo
+/projects/files/b6t4j8f1n3/Note1.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/b6t4j8f1n3/Note1.apk 302
+
 # www -> apex (applies once www is attached as a Pages custom domain)
 /www.tlcpcrepairs.com/* https://tlcpcrepairs.com/:splat 301
