@@ -13,7 +13,7 @@
 /projects/files/r5c9n2w8q4/TNT-launcher.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/r5c9n2w8q4/TNT-launcher.apk 302
 /projects/files/b6t4j8f1n3/Note1.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/b6t4j8f1n3/Note1.apk 302
 /projects/files/w4g8c2k9t7/GearWallClock.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/w4g8c2k9t7/GearWallClock.apk 302
-# REMOVED intentionally NOT redirected: it is private, not public. (No page, no file, no rule.)
+# Private download intentionally NOT redirected: no page, no file, no rule.
 
 # www -> apex (applies once www is attached as a Pages custom domain)
 /www.tlcpcrepairs.com/* https://tlcpcrepairs.com/:splat 301
