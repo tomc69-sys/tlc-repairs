@@ -3,8 +3,16 @@
 /faq.html /faq/ 301
 /laptop-repair.html /laptops/ 301
 
-# Oversize download (39.9 MiB exceeds the 25 MiB Pages file limit) -> github.io copy of the repo
+# Android toys downloads stay on GitHub (git) -- Cloudflare Pages redirects to the github.io copy.
+# APKs are excluded from the Pages deploy (see tools/deploy-pages.ps1); GH Pages stays enabled,
+# just unbound from the custom domain at cutover.
+/projects/files/h4n8w6c2q9/tron-weather.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/h4n8w6c2q9/tron-weather.apk 302
+/projects/files/m7q4w2n8c5/tron2.1.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/m7q4w2n8c5/tron2.1.apk 302
+/projects/files/k8w3n5q2p7/GPS%20Speed%2B.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/k8w3n5q2p7/GPS%20Speed%2B.apk 302
+/projects/files/r5c9n2w8q4/TNT-launcher.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/r5c9n2w8q4/TNT-launcher.apk 302
 /projects/files/b6t4j8f1n3/Note1.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/b6t4j8f1n3/Note1.apk 302
+/projects/files/w4g8c2k9t7/GearWallClock.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/w4g8c2k9t7/GearWallClock.apk 302
+/projects/files/REMOVED/REMOVED.apk https://tomc69-sys.github.io/tlc-repairs/projects/files/REMOVED/REMOVED.apk 302
 
 # www -> apex (applies once www is attached as a Pages custom domain)
 /www.tlcpcrepairs.com/* https://tlcpcrepairs.com/:splat 301
