@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Maintenance — TLC PC Repairs</title>
+<meta name="theme-color" content="#121c19">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #121c19; color: #f2efe8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 1.5rem; text-align: center;
+  }
+  .box { max-width: 34rem; }
+  .mark {
+    display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem;
+    border: 1.5px solid #f2efe8; border-radius: 50%; font-size: 1.4rem; font-weight: 700;
+  }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3rem); margin: 1.2rem 0 0.5rem; letter-spacing: -0.02em; }
+  p { line-height: 1.6; opacity: 0.85; }
+  .reveal-number {
+    margin-top: 1rem; padding: 0.7rem 1.4rem; border: 1px solid #f2efe8;
+    background: transparent; color: #f2efe8; border-radius: 999px;
+    font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .reveal-number:hover { text-decoration: underline; }
+  footer { margin-top: 2.5rem; font-size: 0.85rem; opacity: 0.6; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <span class="mark" aria-hidden="true">TC</span>
+    <h1>Site maintenance</h1>
+    <p>We&rsquo;re making some updates. We&rsquo;ll be back shortly &mdash; thanks for your patience.</p>
+    <p>Need help now? Tap below to see Tom&rsquo;s number.</p>
+    <button class="reveal-number" type="button">Show Tom&rsquo;s number</button>
+    <footer>TLC PC Repairs &middot; Salmon, Idaho</footer>
+  </div>
+  <script>
+    (function () {
+      var A = '406', B = '369', C = '0838';
+      var btn = document.querySelector('.reveal-number');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var link = document.createElement('a');
+        link.className = 'reveal-number';
+        link.href = 'tel:+1' + A + B + C;
+        link.textContent = '(' + A + ') ' + B + '-' + C;
+        btn.replaceWith(link);
+      });
+    })();
+  </script>
+</body>
+</html>

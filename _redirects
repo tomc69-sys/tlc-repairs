@@ -1,0 +1,7 @@
+# Legacy .html paths -> folder URLs (proper 301s; replaces the meta-refresh stubs)
+/computer-repair.html /computer-repair/ 301
+/faq.html /faq/ 301
+/laptop-repair.html /laptops/ 301
+
+# www -> apex (applies once www is attached as a Pages custom domain)
+/www.tlcpcrepairs.com/* https://tlcpcrepairs.com/:splat 301
