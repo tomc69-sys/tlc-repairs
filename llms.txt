@@ -1,10 +1,10 @@
 # TLC PC Repairs
 
-> TLC PC Repairs is a local computer repair shop in Salmon, Idaho. PC and hardware repair, data backup, virus and spyware removal, cleaning, tune-ups, upgrades, and Wi-Fi, printer, and Starlink help. Call or text Tom Carder, or email through the contact page.
+> TLC PC Repairs is a local computer repair shop in Salmon, Idaho, offering remote support and on-site service calls up to 200 miles away. PC and hardware repair, data backup, virus and spyware removal, cleaning, tune-ups, upgrades, and Wi-Fi, printer, and Starlink help. Call or text Tom Carder, or email through the contact page.
 
 - Location: Salmon, ID 83467 US (Lemhi & Custer Counties)
 - Hours: Monday–Friday, 8:00am–7:00pm; Saturday off; Sunday by appointment
-- Service area: Salmon, Idaho, United States
+- Service area: up to 200 miles from Salmon, Idaho, United States (in-person service calls); remote support available anywhere
 
 ## Services
 
@@ -15,19 +15,21 @@
 - Upgrades and parts replacement
 - Android phone and tablet repair
 - Wi-Fi, printers, and Starlink
+- Remote support (anywhere)
 
 ## Important notes
 
 - Call or text Tom Carder, or email through the contact page. The phone number is shown on the contact page after tapping "Show Tom's number".
-- We meet you or drive to you.
+- We meet you or drive to you — up to 200 miles from Salmon. Remote support is available anywhere.
 
 ## Pages
 
 - [Home](https://tlcpcrepairs.com/): Computer, laptop, and Android phone repair in Salmon, Idaho.
 - [Computer Repair](https://tlcpcrepairs.com/computer-repair/): Desktop, laptop, and Android phone repair, cleaning, and data backup.
 - [Laptops](https://tlcpcrepairs.com/laptops/): Laptop screen, battery, tune-up, and repair service.
+- [Projects](https://tlcpcrepairs.com/projects/): Portfolio of website builds and demo apps by TLC.
 - [About](https://tlcpcrepairs.com/about/): About TLC PC Repairs.
 - [FAQ](https://tlcpcrepairs.com/faq/): Answers about repair and service.
 - [Contact](https://tlcpcrepairs.com/contact/): Call, text, or email to start a repair.
-- [Websites](https://tlcpcrepairs.com/websites.html): Website design by TCweb.
-- [Reviews](https://tlcpcrepairs.com/reviews.html): Customer reviews.
+- [Websites](https://tlcpcrepairs.com/websites/): Website design by TCweb.
+- [Reviews](https://tlcpcrepairs.com/reviews): Customer reviews.
