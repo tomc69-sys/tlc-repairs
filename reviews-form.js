@@ -118,14 +118,14 @@
         } else {
           setStatus(
             (result.data && (result.data.error || result.data.message)) ||
-              "Something went wrong. Call or text (406) 369-0838, or try again later.",
+              "Something went wrong. Call or text Tom from the phone button at the top of the page, or try again later.",
             "error"
           );
         }
       })
       .catch(function () {
         setStatus(
-          "Could not send the review. Call or text (406) 369-0838.",
+          "Could not send the review. Please use the phone button at the top of the page to reach Tom.",
           "error"
         );
       })
