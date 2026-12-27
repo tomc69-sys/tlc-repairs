@@ -21,6 +21,7 @@
 
 - Call or text Tom Carder, or email through the contact page. The phone number is shown on the contact page after tapping "Show Tom's number".
 - We meet you or drive to you — up to 200 miles from Salmon. Remote support is available anywhere.
+- Legacy domains salmoncomputers.com and salmoncomputerrepair.com permanently redirect (301) to tlcpcrepairs.com, keeping their old paths — same business, one company.
 
 ## Pages
 
