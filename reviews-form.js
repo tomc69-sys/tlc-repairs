@@ -8,7 +8,7 @@
   var countEl = document.getElementById("review-char-count");
   var localHost = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
   var localEditor = "http://127.0.0.1:8891/api/submit";
-  var mailInbox = "https://formsubmit.co/ajax/tlcarder@gmail.com";
+  var mailInbox = "https://formsubmit.co/ajax/tomc69@gmail.com";
 
   function setStatus(msg, type) {
     if (!statusEl) return;

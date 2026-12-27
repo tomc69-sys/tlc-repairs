@@ -8,7 +8,7 @@ OPEN EDITOR
 
 STEPS
   1. A customer submits a review on https://tlcpcrepairs.com/reviews
-  2. That message is emailed to tlcarder@gmail.com (first time: confirm the FormSubmit email)
+  2. That message is emailed to tomc69@gmail.com (first time: confirm the FormSubmit activation email)
   3. Open the editor and paste it into Add a pending review — or test the form while the editor is running
   4. Approve or Reject
   5. Approving rebuilds reviews.html locally
