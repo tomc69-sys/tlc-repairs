@@ -18,6 +18,12 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 Get-ChildItem $stage -Recurse -File -Filter '*.apk' | Remove-Item -Force
 Remove-Item (Join-Path $stage 'CNAME') -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $stage '.nojekyll') -ErrorAction SilentlyContinue
+# Keep internal tooling out of the public deploy (they stay in git + local workflows).
+Remove-Item (Join-Path $stage 'tools') -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $stage 'customizer') -Recurse -Force -ErrorAction SilentlyContinue
+Get-ChildItem $stage -File -Filter '*.bat' | Remove-Item -Force
+Remove-Item (Join-Path $stage '.gitignore') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $stage 'data\reviews-pending.json') -ErrorAction SilentlyContinue
 
 $apkLeft = (Get-ChildItem $stage -Recurse -File -Filter '*.apk').Count
 Write-Host "Staging: $((Get-ChildItem $stage -Recurse -File).Count) files, $apkLeft APKs left (expect 0)"

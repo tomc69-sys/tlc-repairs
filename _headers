@@ -31,3 +31,15 @@
   Cache-Control: public, max-age=86400
 /projects/files/*
   Cache-Control: public, max-age=86400
+
+# Non-asset paths must never linger in edge caches after removal/changes
+/*.bat
+  Cache-Control: public, max-age=0, must-revalidate
+/*.py
+  Cache-Control: public, max-age=0, must-revalidate
+/*.ps1
+  Cache-Control: public, max-age=0, must-revalidate
+/*.txt
+  Cache-Control: public, max-age=0, must-revalidate
+/*.json
+  Cache-Control: public, max-age=0, must-revalidate
